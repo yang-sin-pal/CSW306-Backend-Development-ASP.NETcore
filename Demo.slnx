@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="1.1BasicLanguageFeatures/1.1BasicLanguageFeatures.csproj" Id="21ba57f5-9b13-497e-8a17-f66a48078776" />
   <Project Path="1.2. OOP/1.2. OOP.csproj" Id="5ae830a7-8765-4473-91a8-36138d209127" />
-  <Project Path="Demo/1.1BasicLanguageFeatures.csproj" Id="21ba57f5-9b13-497e-8a17-f66a48078776" />
+  <Project Path="LibraryManagement/LibraryManagement.csproj" Id="73ea9fdb-e1fd-4f33-8d11-0ef0f87c42d6" />
 </Solution>
