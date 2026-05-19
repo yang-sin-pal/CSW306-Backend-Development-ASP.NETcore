@@ -1,69 +1,23 @@
 ﻿@model LibraryManagement.ViewModels.BookListViewModel
-@using System.Globalization
-@inject IConfiguration Configuration
-@using LibraryManagement.Services
-@inject IDateTimeService DateService
 
 <h1>@Model.LibraryName</h1>
-<p>Max books per user: @Model.TotalBooks</p>
-<p>Open hour: @ViewData["OpenHour"]</p>
-<p>Notifications: @ViewData["Notifications"]</p>
 
-<hr/>
-
-<h2>@ViewData["Greeting"]</h2>
-
-<p>
-    Injected Time: @DateService.Now
-</p>
-
-@*This is a comment*@
+<h2>@Model.Greeting</h2>
 
 <p>
     Server Time:
-    @ViewData["ServerTime"]
+    @Model.ServerTime
 </p>
-
-<p>@Configuration["Logging:LogLevel:Default"]</p>
 
 <p>
-    @DateTime.Now.ToString(new CultureInfo("vi-VN"))
+    Total Books:
+    @Model.TotalBooks
 </p>
 
-@{
-    var pageTitle = "Library Dashboard";
-
-    var today = DateTime.Now;
-
-    var quote = "Reading is dreaming with open eyes.";
-}
-
-@{
-    var hour = DateTime.Now.Hour;
-}
-
-@if (hour < 12)
-{
-    <h3>Good Morning</h3>    
-}
-else if (hour < 18)
-{
-    <h3>Good Afternoon</h3>
-}
-else
-{
-    <h3>Good Evening</h3>
-}
-
-<h1>@pageTitle</h1>
-<p>Today: @today</p>
-<p>Quote: @quote</p>
-
-<hr/>
-
-<h2>Books List</h2>
+<hr />
 
 <table border="1">
+
     <tr>
         <th>ID</th>
         <th>Book Name</th>
@@ -78,12 +32,5 @@ else
             <td>@item.Author</td>
         </tr>
     }
+
 </table>
-
-<h2>Content Transition Demo</h2>
-
-@for (int i = 1; i <= 3; i++)
-{
-    @*<p>Loop number: @i</p> is ok without @:*@
-    @:<p>Loop number: @i</p>
-}
