@@ -2,6 +2,8 @@
 @using System.Globalization
 @inject IConfiguration Configuration
 
+@*This is a comment*@
+
 <p>@Configuration["Logging:LogLevel:Default"]</p>
 
 <p>
@@ -62,5 +64,6 @@ else
 
 @for (int i = 1; i <= 3; i++)
 {
+    @*<p>Loop number: @i</p> is ok without @:*@
     @:<p>Loop number: @i</p>
 }
