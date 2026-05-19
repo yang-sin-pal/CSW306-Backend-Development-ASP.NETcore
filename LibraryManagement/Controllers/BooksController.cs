@@ -3,6 +3,7 @@ using LibraryManagement.Models.Context;
 using LibraryManagement.Services;
 using Microsoft.Extensions.Options;
 using LibraryManagement.Settings;
+using LibraryManagement.ViewModels;
 
 namespace LibraryManagement.Controllers
 {
@@ -25,14 +26,23 @@ namespace LibraryManagement.Controllers
         {
             var books = _context.Book.ToList();
 
-            ViewData["ServerTime"] = _dateTimeService.Now;
-            ViewData["Greeting"] = _greetingService.GetGreeting();
-            ViewData["LibraryName"] = _librarySettings.LibraryName;
-            ViewData["MaxBooks"] = _librarySettings.MaxBooksPerUser;
-            ViewData["OpenHour"] = _librarySettings.OpenHour;
-            ViewData["Notifications"] = _librarySettings.EnableNotifications;
+            var viewModel = new BookListViewModel
+            {
+                Books = books,
+                Greeting = _greetingService.GetGreeting(),
+                ServerTime = _dateTimeService.Now,
+                LibraryName = _librarySettings.LibraryName,
+                TotalBooks = books.Count
+            };
 
-            return View(books);
+            //ViewData["ServerTime"] = _dateTimeService.Now;
+            //ViewData["Greeting"] = _greetingService.GetGreeting();
+            //ViewData["LibraryName"] = _librarySettings.LibraryName;
+            //ViewData["MaxBooks"] = _librarySettings.MaxBooksPerUser;
+            //ViewData["OpenHour"] = _librarySettings.OpenHour;
+            //ViewData["Notifications"] = _librarySettings.EnableNotifications;
+
+            return View(viewModel);
         }
 
         public IActionResult About([FromServices] IDateTimeService dateTimeService)
