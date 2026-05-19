@@ -1,4 +1,9 @@
 ﻿@model IEnumerable<LibraryManagement.Models.Book>
+@using System.Globalization
+
+<p>
+    @DateTime.Now.ToString(new CultureInfo("vi-VN"))
+</p>
 
 @{
     var pageTitle = "Library Dashboard";
@@ -6,6 +11,23 @@
     var today = DateTime.Now;
 
     var quote = "Reading is dreaming with open eyes.";
+}
+
+@{
+    var hour = DateTime.Now.Hour;
+}
+
+@if (hour < 12)
+{
+    <h3>Good Morning</h3>    
+}
+else if (hour < 18)
+{
+    <h3>Good Afternoon</h3>
+}
+else
+{
+    <h3>Good Evening</h3>
 }
 
 <h1>@pageTitle</h1>
