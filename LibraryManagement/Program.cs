@@ -1,10 +1,12 @@
 using Microsoft.EntityFrameworkCore;
 using LibraryManagement.Models.Context;
 using LibraryManagement.Services;
+using LibraryManagement.Settings;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.Configure<LibrarySettings>(builder.Configuration.GetSection("LibrarySettings"));
 
 builder.Services.AddSingleton<IDateTimeService, SystemDateTimeService>();
 builder.Services.AddSingleton<IGreetingService, GreetingService>();
