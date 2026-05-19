@@ -1,6 +1,12 @@
 ﻿@model IEnumerable<LibraryManagement.Models.Book>
 @using System.Globalization
 @inject IConfiguration Configuration
+@using LibraryManagement.Services
+@inject IDateTimeService DateService
+
+<p>
+    Injected Time: @DateService.Now
+</p>
 
 @*This is a comment*@
 
