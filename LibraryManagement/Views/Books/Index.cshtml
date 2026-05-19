@@ -1,5 +1,8 @@
 ﻿@model IEnumerable<LibraryManagement.Models.Book>
 @using System.Globalization
+@inject IConfiguration Configuration
+
+<p>@Configuration["Logging:LogLevel:Default"]</p>
 
 <p>
     @DateTime.Now.ToString(new CultureInfo("vi-VN"))
