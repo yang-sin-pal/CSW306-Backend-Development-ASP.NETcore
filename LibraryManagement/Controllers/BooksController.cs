@@ -18,6 +18,9 @@ namespace LibraryManagement.Controllers
         public IActionResult Index()
         {
             var books = _context.Book.ToList();
+
+            ViewData["ServerTime"] = _dateTimeService.Now;
+
             return View(books);
         }
     }
