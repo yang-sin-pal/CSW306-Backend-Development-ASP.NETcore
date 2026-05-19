@@ -8,10 +8,10 @@ namespace LibraryManagement.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    public class BookController : ControllerBase
+    public class BookControllerOld : ControllerBase
     {
         private readonly LibraryManagementContext _context;
-        public BookController(LibraryManagementContext context)
+        public BookControllerOld(LibraryManagementContext context)
         {
             _context = context;
         }

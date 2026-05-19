@@ -1,0 +1,20 @@
+﻿@model IEnumerable<LibraryManagement.Models.Book>
+
+<h1>Books List</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Book Name</th>
+        <th>Author</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.id</td>
+            <td>@item.NameBook</td>
+            <td>@item.Author</td>
+        </tr>
+    }
+</table>

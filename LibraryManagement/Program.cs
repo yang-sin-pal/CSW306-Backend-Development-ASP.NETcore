@@ -5,9 +5,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+//builder.Services.AddControllers();
+builder.Services.AddControllersWithViews();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
+
 //builder.Services.AddOpenApi(); not supported in .NET 8, use AddEndpointsApiExplorer and AddSwaggerGen instead
+
 //Add swagger services
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
@@ -28,7 +31,11 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.MapControllers();
+//app.MapControllers(); //Api controllers prefer
+
+app.MapControllerRoute( //MVC controllers prefer
+    name: "default",
+    pattern: "{controller=Books}/{action=Index}/{id?}");
 
 //Add default endpoint
 app.MapGet("/", () => "Welcome to Library Management API");
