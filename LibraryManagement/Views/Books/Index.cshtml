@@ -4,8 +4,8 @@
 @using LibraryManagement.Services
 @inject IDateTimeService DateService
 
-<h1>@ViewData["LibraryName"]</h1>
-<p>Max books per user: @ViewData["MaxBooks"]</p>
+<h1>@Model.LibraryName</h1>
+<p>Max books per user: @Model.TotalBooks</p>
 <p>Open hour: @ViewData["OpenHour"]</p>
 <p>Notifications: @ViewData["Notifications"]</p>
 
@@ -70,7 +70,7 @@ else
         <th>Author</th>
     </tr>
 
-    @foreach (var item in Model)
+    @foreach (var item in Model.Books)
     {
         <tr>
             <td>@item.id</td>

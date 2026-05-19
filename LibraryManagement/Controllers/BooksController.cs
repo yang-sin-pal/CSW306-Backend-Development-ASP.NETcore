@@ -39,8 +39,8 @@ namespace LibraryManagement.Controllers
             //ViewData["Greeting"] = _greetingService.GetGreeting();
             //ViewData["LibraryName"] = _librarySettings.LibraryName;
             //ViewData["MaxBooks"] = _librarySettings.MaxBooksPerUser;
-            //ViewData["OpenHour"] = _librarySettings.OpenHour;
-            //ViewData["Notifications"] = _librarySettings.EnableNotifications;
+            ViewData["OpenHour"] = _librarySettings.OpenHour;
+            ViewData["Notifications"] = _librarySettings.EnableNotifications;
 
             return View(viewModel);
         }
