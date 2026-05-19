@@ -1,15 +1,18 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using LibraryManagement.Models.Context;
+using LibraryManagement.Services;
 
 namespace LibraryManagement.Controllers
 {
     public class BooksController : Controller
     {
+        private readonly IDateTimeService _dateTimeService;
         private readonly LibraryManagementContext _context;
 
-        public BooksController(LibraryManagementContext context)
+        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context)
         {
             _context = context;
+            _dateTimeService = dateTimeService;
         }
 
         public IActionResult Index()
