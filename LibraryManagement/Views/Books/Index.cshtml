@@ -1,6 +1,20 @@
 ﻿@model IEnumerable<LibraryManagement.Models.Book>
 
-<h1>Books List</h1>
+@{
+    var pageTitle = "Library Dashboard";
+
+    var today = DateTime.Now;
+
+    var quote = "Reading is dreaming with open eyes.";
+}
+
+<h1>@pageTitle</h1>
+<p>Today: @today</p>
+<p>Quote: @quote</p>
+
+<hr/>
+
+<h2>Books List</h2>
 
 <table border="1">
     <tr>
