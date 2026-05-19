@@ -23,5 +23,10 @@ namespace LibraryManagement.Controllers
 
             return View(books);
         }
+
+        public IActionResult About([FromServices] IDateTimeService dateTimeService)
+        {
+            return Content($"Current server time: {dateTimeService.Now}");
+        }
     }
 }
