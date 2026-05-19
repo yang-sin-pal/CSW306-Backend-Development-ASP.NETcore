@@ -4,6 +4,13 @@
 @using LibraryManagement.Services
 @inject IDateTimeService DateService
 
+<h1>@ViewData["LibraryName"]</h1>
+<p>Max books per user: @ViewData["MaxBooks"]</p>
+<p>Open hour: @ViewData["OpenHour"]</p>
+<p>Notifications: @ViewData["Notifications"]</p>
+
+<hr/>
+
 <h2>@ViewData["Greeting"]</h2>
 
 <p>
