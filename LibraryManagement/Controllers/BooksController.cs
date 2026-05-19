@@ -8,11 +8,13 @@ namespace LibraryManagement.Controllers
     {
         private readonly IDateTimeService _dateTimeService;
         private readonly LibraryManagementContext _context;
+        private readonly IGreetingService _greetingService;
 
-        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context)
+        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context, IGreetingService greetingService)
         {
             _context = context;
             _dateTimeService = dateTimeService;
+            _greetingService = greetingService;
         }
 
         public IActionResult Index()
@@ -20,6 +22,7 @@ namespace LibraryManagement.Controllers
             var books = _context.Book.ToList();
 
             ViewData["ServerTime"] = _dateTimeService.Now;
+            ViewData["Greeting"] = _greetingService.GetGreeting();
 
             return View(books);
         }
