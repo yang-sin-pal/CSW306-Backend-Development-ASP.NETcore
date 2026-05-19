@@ -1,6 +1,8 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using LibraryManagement.Models.Context;
 using LibraryManagement.Services;
+using Microsoft.Extensions.Options;
+using LibraryManagement.Settings;
 
 namespace LibraryManagement.Controllers
 {
@@ -9,12 +11,14 @@ namespace LibraryManagement.Controllers
         private readonly IDateTimeService _dateTimeService;
         private readonly LibraryManagementContext _context;
         private readonly IGreetingService _greetingService;
+        private readonly LibrarySettings _librarySettings;
 
-        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context, IGreetingService greetingService)
+        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context, IGreetingService greetingService, IOptions<LibrarySettings> libraryOptions)
         {
             _context = context;
             _dateTimeService = dateTimeService;
             _greetingService = greetingService;
+            _librarySettings = libraryOptions.Value; 
         }
 
         public IActionResult Index()
