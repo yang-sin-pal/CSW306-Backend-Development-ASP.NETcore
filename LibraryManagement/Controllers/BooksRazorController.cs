@@ -7,14 +7,14 @@ using LibraryManagement.ViewModels;
 
 namespace LibraryManagement.Controllers
 {
-    public class BooksController : Controller
+    public class BooksRazorController : Controller
     {
         private readonly IDateTimeService _dateTimeService;
         private readonly LibraryManagementContext _context;
         private readonly IGreetingService _greetingService;
         private readonly LibrarySettings _librarySettings;
 
-        public BooksController(IDateTimeService dateTimeService,LibraryManagementContext context, IGreetingService greetingService, IOptions<LibrarySettings> libraryOptions)
+        public BooksRazorController(IDateTimeService dateTimeService,LibraryManagementContext context, IGreetingService greetingService, IOptions<LibrarySettings> libraryOptions)
         {
             _context = context;
             _dateTimeService = dateTimeService;
@@ -24,7 +24,7 @@ namespace LibraryManagement.Controllers
 
         public IActionResult Index()
         {
-            var books = _context.Book.ToList();
+            var books = _context.Books.ToList();
 
             var viewModel = new BookListViewModel
             {
