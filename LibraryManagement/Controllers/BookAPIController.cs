@@ -45,19 +45,44 @@ namespace LibraryManagement.Controllers
                 );
         }
 
+        //[HttpPut("{id}")]
+        //public async Task<IActionResult> Update(int id, Book book)
+        //{
+        //    if (id != book.Id)
+        //    {
+        //        return BadRequest();
+        //    }
+
+        //    _context.Entry(book).State = EntityState.Modified;
+
+        //    await _context.SaveChangesAsync();
+
+        //    return NoContent();
+        //}
+
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, Book book)
+        public async Task<IActionResult> SaferUpdate(int id, Book book)
         {
             if (id != book.Id)
             {
                 return BadRequest();
             }
+            var existingBook = await _context.Books.FindAsync(book.Id);
 
-            _context.Entry(book).State = EntityState.Modified;
+            if (existingBook == null)
+            {
+                return NotFound();
+            }
+
+            existingBook.Title = book.Title;
+            existingBook.Author = book.Author;
+            existingBook.Price = book.Price;
+            existingBook.PublishedYear = book.PublishedYear;
 
             await _context.SaveChangesAsync();
 
             return NoContent();
+
         }
 
         [HttpDelete("{id}")]
