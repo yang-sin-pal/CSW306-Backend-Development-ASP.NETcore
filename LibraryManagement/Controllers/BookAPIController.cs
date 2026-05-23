@@ -31,6 +31,24 @@ namespace LibraryManagement.Controllers
             return book == null ? NotFound() : Ok(book);
         }
 
+        [HttpGet("test-cache/{id}")]
+        public async Task<IActionResult> TestCache(int id)
+        {
+            Console.WriteLine("FIRST QUERY");
+
+            var book1 = await _context.Books.FindAsync(id);
+
+            Console.WriteLine("SECOND QUERY");
+
+            var book2 = await _context.Books.FindAsync(id);
+
+            return Ok(new
+            {
+                First = book1,
+                Second = book2
+            });
+        }
+
         [HttpPost]
         public async Task<ActionResult<Book>> Create(Book book)
         {
@@ -45,22 +63,22 @@ namespace LibraryManagement.Controllers
                 );
         }
 
-        //[HttpPut("{id}")]
-        //public async Task<IActionResult> Update(int id, Book book)
-        //{
-        //    if (id != book.Id)
-        //    {
-        //        return BadRequest();
-        //    }
-
-        //    _context.Entry(book).State = EntityState.Modified;
-
-        //    await _context.SaveChangesAsync();
-
-        //    return NoContent();
-        //}
-
         [HttpPut("{id}")]
+        public async Task<IActionResult> Update(int id, Book book)
+        {
+            if (id != book.Id)
+            {
+                return BadRequest();
+            }
+
+            _context.Entry(book).State = EntityState.Modified;
+
+            await _context.SaveChangesAsync();
+
+            return NoContent();
+        }
+
+        [HttpPut("{id}/saferupdate")]
         public async Task<IActionResult> SaferUpdate(int id, Book book)
         {
             if (id != book.Id)

@@ -21,7 +21,9 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-builder.Services.AddDbContext<LibraryManagementContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection")));
+builder.Services.AddDbContext<LibraryManagementContext>(options => {
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection"));
+options.LogTo(Console.WriteLine); });
 
 var app = builder.Build();
 
