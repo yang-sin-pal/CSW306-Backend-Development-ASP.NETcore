@@ -28,6 +28,8 @@ namespace LibraryManagement.Controllers
         {
             var book = await _context.Books.FindAsync(id);
 
+            Console.WriteLine(_context.Entry(book).State);
+
             return book == null ? NotFound() : Ok(book);
         }
 

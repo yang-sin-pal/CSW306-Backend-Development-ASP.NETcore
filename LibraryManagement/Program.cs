@@ -22,7 +22,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddDbContext<LibraryManagementContext>(options => {
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection")).EnableSensitiveDataLogging().LogTo(Console.WriteLine);
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection")).EnableSensitiveDataLogging(); //.LogTo(Console.WriteLine) turn off this to test entity state changes in the controller, otherwise it will log the state changes before we can see them in the controller
 });
 
 var app = builder.Build();
