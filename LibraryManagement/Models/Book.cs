@@ -12,10 +12,10 @@ namespace LibraryManagement.Models
         [Display(Name = "Book Title")]
         public string? Title { get; set; } = "";
 
-        [Required]
-        [StringLength(50)]
-        [RegularExpression(@"^[A-Z]+[a-zA-Z\s]*$", ErrorMessage ="Author must start with uppercase.")]
-        public string? Author { get; set; }
+        public int AuthorId { get; set; }
+
+        //Navigation Property
+        public Author Author { get; set; }
 
         [Column(TypeName = "decimal(18,2)")]
         public decimal Price { get; set; }
