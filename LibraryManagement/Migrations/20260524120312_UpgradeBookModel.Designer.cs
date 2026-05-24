@@ -11,7 +11,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace LibraryManagement.Migrations
 {
     [DbContext(typeof(LibraryManagementContext))]
-    [Migration("20260524115752_UpgradeBookModel")]
+    [Migration("20260524120312_UpgradeBookModel")]
     partial class UpgradeBookModel
     {
         /// <inheritdoc />

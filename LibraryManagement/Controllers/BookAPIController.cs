@@ -54,6 +54,10 @@ namespace LibraryManagement.Controllers
         [HttpPost]
         public async Task<ActionResult<Book>> Create(Book book)
         {
+            if (!ModelState.IsValid)
+            { 
+                return BadRequest(ModelState);
+            }
             _context.Books.Add(book);
 
             await _context.SaveChangesAsync();
