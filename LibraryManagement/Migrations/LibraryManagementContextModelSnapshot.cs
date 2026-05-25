@@ -37,7 +37,7 @@ namespace LibraryManagement.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Author", (string)null);
+                    b.ToTable("Authors");
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Book", b =>
@@ -70,7 +70,7 @@ namespace LibraryManagement.Migrations
 
                     b.HasIndex("AuthorId");
 
-                    b.ToTable("Books", (string)null);
+                    b.ToTable("Books");
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Book", b =>
