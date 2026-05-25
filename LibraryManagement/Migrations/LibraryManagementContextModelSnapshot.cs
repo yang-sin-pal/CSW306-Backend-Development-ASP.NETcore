@@ -37,7 +37,7 @@ namespace LibraryManagement.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Author");
+                    b.ToTable("Author", (string)null);
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Book", b =>
@@ -50,6 +50,9 @@ namespace LibraryManagement.Migrations
 
                     b.Property<int?>("AuthorId")
                         .HasColumnType("int");
+
+                    b.Property<string>("AuthorName")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
@@ -67,7 +70,7 @@ namespace LibraryManagement.Migrations
 
                     b.HasIndex("AuthorId");
 
-                    b.ToTable("Books");
+                    b.ToTable("Books", (string)null);
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Book", b =>
