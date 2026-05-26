@@ -17,6 +17,48 @@ namespace LibraryManagement.Controllers
             _context = context;
         }
 
+        [HttpPost("seed")]
+        public async Task<IActionResult> SeedData()
+        {
+            var robert = new Author
+            {
+                Name = "Robert Martin"
+            };
+
+            var frank = new Author
+            {
+                Name = "Frank Herbert"
+            };
+
+            _context.Authors.Add(robert);
+            _context.Authors.Add(frank);
+
+            await _context.SaveChangesAsync();
+
+
+            _context.Books.Add(new EBook
+            {
+                Title = "ASP.NET Core PDF",
+                Price = 19.99m,
+                PublishedYear = 2024,
+                FileSizeMB = 5.5,
+                Author = robert
+            });
+
+            _context.Books.Add(new PrintBook
+            {
+                Title = "C# in Depth",
+                Price = 39.99m,
+                PublishedYear = 2023,
+                WeightKg = 0.8,
+                Author = frank
+            });
+
+            await _context.SaveChangesAsync();
+
+            return Ok("Seed data added");
+        }
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Book>>> GetAll()
         {
