@@ -5,6 +5,8 @@ namespace LibraryManagement.Models.Context
     {
         public LibraryManagementContext(DbContextOptions<LibraryManagementContext> options) : base(options) { }
         public DbSet<Book> Books { get; set; }
+        public DbSet<EBook> EBooks { get; set; }
+        public DbSet<PrintBook> PrintBooks { get; set; }
         public DbSet<Author> Authors { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
