@@ -11,6 +11,10 @@ namespace LibraryManagement.Models.Context
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<Book>().Property(b => b.Price).HasPrecision(18, 2);
+
+            modelBuilder.Entity<EBook>().HasBaseType<Book>();
+
+            modelBuilder.Entity<PrintBook>().HasBaseType<Book>();
         }
 
     }
