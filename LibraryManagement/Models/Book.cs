@@ -3,7 +3,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace LibraryManagement.Models
 {
-    public class Book
+    public abstract class Book
     {
         public int Id { get; set; }
 
