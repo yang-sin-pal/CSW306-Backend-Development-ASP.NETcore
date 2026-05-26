@@ -50,6 +50,11 @@ namespace LibraryManagement.Migrations
                     b.Property<int>("AuthorId")
                         .HasColumnType("int");
 
+                    b.Property<string>("Discriminator")
+                        .IsRequired()
+                        .HasMaxLength(13)
+                        .HasColumnType("nvarchar(13)");
+
                     b.Property<decimal>("Price")
                         .HasPrecision(18, 2)
                         .HasColumnType("decimal(18,2)");
@@ -67,6 +72,30 @@ namespace LibraryManagement.Migrations
                     b.HasIndex("AuthorId");
 
                     b.ToTable("Books");
+
+                    b.HasDiscriminator().HasValue("Book");
+
+                    b.UseTphMappingStrategy();
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.EBook", b =>
+                {
+                    b.HasBaseType("LibraryManagement.Models.Book");
+
+                    b.Property<double>("FileSizeMB")
+                        .HasColumnType("float");
+
+                    b.HasDiscriminator().HasValue("EBook");
+                });
+
+            modelBuilder.Entity("LibraryManagement.Models.PrintBook", b =>
+                {
+                    b.HasBaseType("LibraryManagement.Models.Book");
+
+                    b.Property<double>("WeightKg")
+                        .HasColumnType("float");
+
+                    b.HasDiscriminator().HasValue("PrintBook");
                 });
 
             modelBuilder.Entity("LibraryManagement.Models.Book", b =>
