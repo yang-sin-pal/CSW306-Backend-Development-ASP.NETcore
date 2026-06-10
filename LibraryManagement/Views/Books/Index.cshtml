@@ -14,6 +14,10 @@
     @Model.TotalBooks
 </p>
 
+<h3>Notifications</h3>
+
+<ul id="notifications"></ul>
+
 <hr />
 
 <table border="1">
@@ -41,9 +45,50 @@
 <table id="bookTable">
 </table>
 
+
+<button id="addBook">
+    Add Demo Book
+</button>
+
 <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
 
 <script>
+    const connection = new signalR.HubConnectionBuilder()
+        .withUrl("/notificationHub")
+        .build();
+
+    
+    connection.on(
+        "ReceiveNotification",
+        function(message)
+        {
+            console.log("Notification received");
+            console.log(message);
+            document.getElementById("notifications").innerHTML += `<li>${message}</li>`;
+        });
+
+    connection.start()
+    .then(() => {
+    console.log("Connected to SignalR");
+    })
+    .catch(err => {
+    console.error("SignalR failed", err);
+    });
+
+    $("#addBook").click(function () {
+
+    $.ajax({
+    url: "/BooksRazor/AddDemoBook",
+    method: "POST",
+
+    success: function() {
+    console.log("Book added");
+    }
+    });
+
+    });
+
     $("#loadBooks").click(function () {
 
     $.ajax({

@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using LibraryManagement.Models.Context;
 using LibraryManagement.Services;
 using LibraryManagement.Settings;
+using LibraryManagement.Hubs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -25,6 +26,8 @@ builder.Services.AddDbContext<LibraryManagementContext>(options => {
     options.UseSqlServer(builder.Configuration.GetConnectionString("DBConnection")).EnableSensitiveDataLogging().LogTo(Console.WriteLine); 
 });
 
+builder.Services.AddSignalR();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -46,7 +49,9 @@ app.MapControllerRoute( //MVC controllers prefer
     pattern: "{controller=Books}/{action=Index}/{id?}");
 
 //Add default endpoint
-app.MapGet("/", () => "Welcome to Library Management API");
+//app.MapGet("/", () => "Welcome to Library Management API");
+
+app.MapHub<NotificationHub>("/notificationHub");
 
 app.Run();
  
