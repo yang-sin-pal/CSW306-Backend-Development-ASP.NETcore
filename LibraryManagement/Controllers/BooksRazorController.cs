@@ -42,7 +42,7 @@ namespace LibraryManagement.Controllers
             ViewData["OpenHour"] = _librarySettings.OpenHour;
             ViewData["Notifications"] = _librarySettings.EnableNotifications;
 
-            return View(viewModel);
+            return View("~/Views/Books/Index.cshtml",viewModel);
         }
 
         public IActionResult About([FromServices] IDateTimeService dateTimeService)
@@ -51,3 +51,4 @@ namespace LibraryManagement.Controllers
         }
     }
 }
+ 

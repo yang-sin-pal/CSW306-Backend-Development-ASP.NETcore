@@ -34,3 +34,38 @@
     }
 
 </table>
+<button id="loadBooks">
+    Load Books
+</button>
+
+<table id="bookTable">
+</table>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    $("#loadBooks").click(function () {
+
+    $.ajax({
+    url: "/api/bookapi",
+    method: "GET",
+
+    success: function(data) {
+
+    let html = "";
+
+    data.forEach(function(book){
+
+    html += `
+    <tr>
+    <td>${book.title}</td>
+    </tr>
+    `;
+    });
+
+    $("#bookTable").html(html);
+    }
+    });
+
+    });
+</script>
